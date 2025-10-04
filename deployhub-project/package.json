@@ -1,0 +1,27 @@
+{
+  "name": "deployhub-project",
+  "version": "1.0.0",
+  "description": "Self-hosted CI/CD platform for deploying applications on your own hardware",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "concurrently \"npm run server\" \"npm run agent\" \"npm run web\"",
+    "server": "cd server && npm start",
+    "agent": "cd agent && npm start",
+    "web": "cd web && npm run dev",
+    "build": "cd web && npm run build",
+    "install-all": "npm install && cd server && npm install && cd ../agent && npm install && cd ../web && npm install",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["ci-cd", "deployment", "self-hosted", "docker", "devops"],
+  "author": "DeployHub Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0",
+    "react": "^19.2.0",
+    "concurrently": "^8.2.2"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
